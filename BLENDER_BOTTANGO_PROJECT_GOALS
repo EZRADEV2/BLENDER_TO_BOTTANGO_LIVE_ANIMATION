@@ -1,0 +1,35 @@
+The goal of this project is to create a motion control robot that controls a camera repeatedly for VFX shots and precise robotic shots in a repeatable and controllable way. 
+I am currently using Bottango for my interface between the computer and the micro-controller in the motion control robot. 
+I am using an esp32 as my micro-controller that uses esp-now for wireless communicaton and stepper motors for my camera movemant. 
+The current system uses a 2.5 meter tracj and a 2 axis camera head. It all works pretty well, but it's still got some vibrations.
+My enitial testing has revealed that Bottango is more then capable of doing real motion control by allowing full repeatability between shots. 
+
+The end goal is to make software that costs me absolutely nothing as opossed to the commercialy available versions (such as dragonframe) that are prohibitevely expensive.
+The goal is to use Blender as a user interface for my animations and to then send those animations directly through the robot.
+So why am I using Bottango?
+
+Bottango is a software originally developed for animating hobby animatronics easily with cheap micro-controllers, such as an arduino Uno. 
+The thing is that it is already super robust and extremely well developed already. It already has 98% of the fetures you would ever need. 
+It's only missing certain features that are useful for the film industry, such as the ability to previs shots using a virtual camera or the ability to import/export fbx files for VFX shots.
+
+So the goal is to use the extremel well developed software that already exist within Bottango to control the robot, but leverage the filmaking features of Blender that can do anything else you would ever need.
+
+The way this will work is that Bottango features a REST API that allows communication between external code and bottango through various commands and a native http server.
+This Rest API is very good already, but there are a few limitations. However I can code past a lot pof those issues.
+
+The Rest API can be accessed directly through Python code running directly in Blender and allows the transfer of live animation data or extra things such as emergency stops, pr playhead positions.
+
+Here are all of the things that the Blender code must accomplish is this: 
+-Take live animation from blender and send it through the rest API to Bottango
+-read the available animations using the API and put it in the UI
+-assign which animation is active using the UI
+-start/stop a recording
+-export the .json of that animation and import it to blender
+-assign the playhead position to bottango as well as set start/stop bool
+-allow for emergency stops at any point
+
+So, in short, once Blender is in control of Bottango then it will be an even more complet tool for cheap DIY motion control machines fpr filmakers anywhere. 
+
+I forgot to specify, but I also already also have code that perfectly maps the output of a .Json animation export from bottango and then perfectly translates it to Blender using the x and y vector curve data of the bezier curves, so that is also great.
+
+Anyways, I'll let you know how it goes and whether I'll make it open-source or not (I'm not sure yet, but I would like to).
